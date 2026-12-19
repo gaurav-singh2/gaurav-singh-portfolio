@@ -1,447 +1,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaurav Singh — QA Engineer</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Singh | QA Engineer</title>
+<meta name="description" content="QA engineer in Noida, India, with over five years testing SaaS, web, mobile, AI and IoT products: manual, API, performance and Cypress automation testing.">
+<meta property="og:title" content="Gaurav Singh | QA Engineer">
+<meta property="og:description" content="QA engineer in Noida, India, with over five years testing SaaS, web, mobile, AI and IoT products: manual, API, performance and Cypress automation testing.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff7a4d'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%231d0b04' stroke-width='3.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #08080e;
-  --bg2: #0f0f18;
-  --card: #111119;
-  --card2: #17171f;
-  --border: rgba(255,255,255,0.06);
-  --border2: rgba(255,255,255,0.11);
-  --text: #eeedf5;
-  --muted: #7e7d90;
-  --muted2: #a09fb5;
-  --accent: #7b68ee;
-  --accent2: #a594f9;
-  --teal: #1de9c6;
-  --amber: #f4a64a;
-  --red: #ff5e6d;
-  --blue: #5ba4f5;
+:root{
+  color-scheme:dark;
+  --bg:#0d0b10; --panel:#17131c; --line:#332b3b;
+  --ink:#f4eee8; --soft:#b9aeb8; --ember:#ff7a4d;
+  --pad:clamp(20px,5vw,80px);
+  --display:"Red Hat Display",system-ui,sans-serif; --body:"Red Hat Text",system-ui,sans-serif;
 }
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15.5px;line-height:1.7;overflow-x:hidden}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:90px}
+body{font:400 1.0625rem/1.6 var(--body);color:var(--ink);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ember);outline-offset:4px;border-radius:4px}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(3.4rem,8.4vw,7.5rem)}
+h2{font-size:clamp(2.3rem,4.8vw,4.25rem)}
+h3{font-size:1.65rem;line-height:1.15;letter-spacing:-.005em}
+p{max-width:58ch;color:var(--soft);text-wrap:pretty}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 6%;background:rgba(8,8,14,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
-.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;letter-spacing:-0.02em}
-.nav-logo span{color:var(--accent)}
-.nav-links{display:flex;gap:1.8rem;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-size:0.88rem;font-weight:500;transition:color 0.2s}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{background:var(--accent);color:#fff;padding:0.52rem 1.2rem;border-radius:7px;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:500;text-decoration:none;transition:background 0.2s,transform 0.15s;display:inline-flex;align-items:center;gap:6px}
-.nav-cta:hover{background:var(--accent2);transform:translateY(-1px)}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px var(--pad);background:rgb(13 11 16 / .82);backdrop-filter:blur(14px)}
+.logo{font:700 1.2rem var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:clamp(14px,2.5vw,32px)}
+nav a{text-decoration:none;padding:8px 0;color:var(--soft);transition:color .2s}
+nav a:hover{color:var(--ink)}
 
-.hero{min-height:100vh;display:flex;align-items:center;padding:8rem 6% 4rem;position:relative;overflow:hidden}
-.blob{position:absolute;border-radius:50%;pointer-events:none}
-.blob1{top:-5%;left:15%;width:700px;height:700px;background:radial-gradient(circle,rgba(123,104,238,0.1) 0%,transparent 65%)}
-.blob2{bottom:-10%;right:0;width:450px;height:450px;background:radial-gradient(circle,rgba(29,233,198,0.07) 0%,transparent 65%)}
-.hero-content{position:relative;z-index:1;max-width:800px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(123,104,238,0.1);border:1px solid rgba(123,104,238,0.22);color:var(--accent2);font-size:0.8rem;font-weight:500;padding:0.38rem 0.95rem;border-radius:50px;margin-bottom:1.8rem}
-.hero-badge::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:blink 2.2s infinite}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.4)}}
-.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5.5vw,4.6rem);font-weight:800;line-height:1.06;letter-spacing:-0.03em;margin-bottom:0.5rem}
-.hero h1 .role{background:linear-gradient(130deg,var(--accent2),var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block}
-.hero-sub{font-size:1rem;color:var(--muted2);max-width:620px;margin:1.2rem 0 2.2rem;line-height:1.8;font-weight:300}
-.hero-actions{display:flex;gap:0.9rem;flex-wrap:wrap}
-.btn-primary{background:var(--accent);color:#fff;padding:0.82rem 1.9rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:500;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(123,104,238,0.3)}
-.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2);padding:0.82rem 1.9rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:0.92rem;font-weight:500;text-decoration:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent2);transform:translateY(-2px)}
-.hero-stats{margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;gap:3rem;flex-wrap:wrap}
-.stat-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-0.03em}
-.stat-val span{color:var(--accent)}
-.stat-lbl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+section{padding:clamp(90px,14vh,170px) var(--pad);position:relative}
+.hero{min-height:calc(100svh - 150px);padding-bottom:40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:28px}
+.hero h1{max-width:11ch}
+.hero p{font-size:1.2rem;max-width:40ch}
+.line{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.line>span{display:block}
+.js .line>span{animation:rise 1s cubic-bezier(.16,1,.3,1) both}
+.js .line:nth-child(2)>span{animation-delay:.12s}
+.js .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(110%) rotate(4deg)}}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;padding:14px 26px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-3px);border-color:var(--ember)}
+.btn.main{background:var(--ember);color:#1d0b04;border-color:var(--ember)}
+.btn.main:hover{background:#ff946f}
 
-section{padding:5.5rem 6%;position:relative}
-.s-tag{display:inline-block;font-size:0.72rem;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;color:var(--accent);margin-bottom:0.7rem}
-.s-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-0.025em;line-height:1.15;margin-bottom:0.8rem}
-.s-sub{color:var(--muted);max-width:520px;font-size:0.95rem;margin-bottom:2.8rem}
+.facts{padding-block:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px 32px;border-top:1px solid var(--line);background:rgb(13 11 16 / .6)}
+.facts b{display:block;font:600 1.5rem/1.25 var(--display);letter-spacing:-.01em}
 
-#about{background:var(--bg2)}
-.about-grid{display:grid;grid-template-columns:280px 1fr;gap:4.5rem;align-items:start}
-.about-card{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:sticky;top:5.5rem}
-.about-top{background:linear-gradient(135deg,rgba(123,104,238,0.15),rgba(29,233,198,0.08));padding:2rem;text-align:center;border-bottom:1px solid var(--border)}
-.avatar{width:90px;height:90px;border-radius:50%;margin:0 auto 1rem;background:linear-gradient(135deg,var(--accent),var(--teal));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#fff;position:relative;overflow:hidden}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;border-radius:50%}
-.about-top .avatar{width:120px;height:120px;box-shadow:0 0 0 3px var(--bg2),0 0 0 5px rgba(123,104,238,0.5)}
-.a-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text)}
-.a-role{font-size:0.78rem;color:var(--accent2);background:rgba(123,104,238,0.1);border:1px solid rgba(123,104,238,0.2);display:inline-block;padding:0.25rem 0.8rem;border-radius:50px;margin-top:0.6rem}
-.about-body{padding:1.3rem}
-.c-row{display:flex;align-items:flex-start;gap:10px;padding:0.6rem 0;border-bottom:1px solid var(--border);font-size:0.82rem}
-.c-row:last-child{border-bottom:none}
-.c-row .lbl{color:var(--muted);min-width:56px;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;flex-shrink:0;padding-top:2px}
-.c-row a,.c-row span{color:var(--text);text-decoration:none;font-weight:500;overflow-wrap:break-word}
-.c-row a:hover{color:var(--accent2)}
-.about-right p{color:var(--muted2);font-size:0.95rem;line-height:1.85;margin-bottom:1.1rem}
-.about-right p strong{color:var(--text);font-weight:500}
-.edu-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:0.8rem}
-.edu-deg{font-weight:500;color:var(--text);font-size:0.9rem}
-.edu-inst{font-size:0.82rem;color:var(--muted);margin-top:0.2rem}
-.edu-yr{font-size:0.75rem;color:var(--accent2);margin-top:0.2rem}
+.about{min-height:100svh;display:flex;align-items:center}
+.about>div{max-width:600px;display:grid;gap:24px}
 
-#skills{background:var(--bg)}
-.sk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
-.sk-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.5rem;transition:border-color 0.3s,transform 0.3s;position:relative;overflow:hidden}
-.sk-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity 0.3s}
-.sk-card:hover{border-color:var(--border2);transform:translateY(-3px)}
-.sk-card:hover::after{opacity:1}
-.c1::after{background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.c2::after{background:linear-gradient(90deg,var(--teal),#0fd4b0)}
-.c3::after{background:linear-gradient(90deg,var(--amber),#ffc97a)}
-.c4::after{background:linear-gradient(90deg,var(--blue),#85c2ff)}
-.c5::after{background:linear-gradient(90deg,var(--red),#ff8a94)}
-.c6::after{background:linear-gradient(90deg,#4fd16b,#80e895)}
-.sk-head{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:1rem}
-.tags{display:flex;flex-wrap:wrap;gap:0.45rem}
-.tag{font-size:0.75rem;font-weight:500;background:rgba(255,255,255,0.04);border:1px solid var(--border2);color:var(--muted);padding:0.25rem 0.7rem;border-radius:50px;transition:all 0.2s}
-.sk-card:hover .tag{color:var(--muted2);border-color:rgba(255,255,255,0.14)}
+.me{border-radius:14px;display:block;border:1px solid var(--line)}
+.edu{display:grid;gap:16px;border-top:1px solid var(--line);padding-top:24px}
+.edu dt{font:600 1.0625rem var(--body)}
+.exp>div{max-width:620px}
+.exp h3{margin:36px 0 8px}
+.meta{color:var(--ember)}
+.exp ul{padding-left:1.1em;margin-top:24px;display:grid;gap:14px;color:var(--soft)}
+.exp li::marker{color:var(--ember)}
+b{color:var(--ink);font-weight:600}
 
-#experience{background:var(--bg2)}
-.exp-box{background:var(--card2);border:1px solid var(--border);border-radius:13px;padding:1.8rem 2rem;margin-bottom:2rem}
-.exp-role{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:0.3rem}
-.exp-co{font-size:0.95rem;color:var(--accent2);font-weight:500;margin-bottom:0.2rem}
-.exp-meta{font-size:0.8rem;color:var(--muted);margin-bottom:0.6rem}
-.exp-badge{display:inline-block;font-size:0.72rem;font-weight:500;background:rgba(29,233,198,0.1);border:1px solid rgba(29,233,198,0.2);color:var(--teal);padding:0.2rem 0.75rem;border-radius:50px;margin-bottom:1.2rem}
-.pts{list-style:none;display:grid;gap:0.55rem}
-.pts li{font-size:0.88rem;color:var(--muted);line-height:1.7;padding-left:1.3rem;position:relative}
-.pts li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:0.65rem;top:5px}
+.work>p{margin:20px 0 52px}
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;perspective:1400px}
+.card{grid-column:span 5;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .25s;display:flex;flex-direction:column}
+.card:first-child{grid-column:span 12;flex-direction:row}
+.card:nth-child(n+2){grid-column:span 4}
+.card:hover{border-color:var(--ember)}
+.card canvas{display:block;width:100%;height:280px;background:radial-gradient(closest-side,#3a2430,#17131c)}
+.card:first-child canvas{width:50%;height:auto;min-height:420px}
+.card .tools{color:var(--ink);font-size:.95rem}
+.card div{padding:28px;display:grid;gap:12px;align-content:start;flex:1}
+.card:first-child div{align-content:center}
+.card small{font-size:.95rem;color:var(--ember)}
 
-#projects{background:var(--bg)}
-.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1.3rem}
-.proj-card{background:var(--card);border:1px solid var(--border);border-radius:13px;overflow:hidden;transition:all 0.3s}
-.proj-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:0 18px 50px rgba(0,0,0,0.45)}
-.proj-stripe{height:4px}
-.proj-body{padding:1.5rem}
-.proj-co{font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.4rem}
-.proj-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.2rem}
-.proj-period{font-size:0.75rem;color:var(--accent2);margin-bottom:0.9rem}
-.pill-row{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1rem}
-.pill{font-size:0.73rem;font-weight:500;padding:0.22rem 0.65rem;border-radius:50px}
-.pl{background:rgba(123,104,238,0.1);color:var(--accent2);border:1px solid rgba(123,104,238,0.18)}
-.pt{background:rgba(29,233,198,0.08);color:var(--teal);border:1px solid rgba(29,233,198,0.18)}
-.pa{background:rgba(244,166,74,0.09);color:var(--amber);border:1px solid rgba(244,166,74,0.18)}
-.pb{background:rgba(91,164,245,0.09);color:var(--blue);border:1px solid rgba(91,164,245,0.18)}
-.pr{background:rgba(255,94,109,0.09);color:var(--red);border:1px solid rgba(255,94,109,0.18)}
+.ai{background:rgb(13 11 16 / .72);border-top:1px solid var(--line)}
+.ai .lead{margin-top:20px;font-size:1.2rem}
+.flow{list-style:none;padding:0;margin:64px 0 80px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative}
+.flow::before,.flow::after{content:"";position:absolute;top:7px;left:0;height:2px;width:100%;background:var(--line)}
+.flow::after{width:140px;background:linear-gradient(90deg,transparent,var(--ember));animation:run 5s linear infinite}
+@keyframes run{from{left:0;opacity:0}10%,85%{opacity:1}to{left:calc(100% - 140px);opacity:0}}
+.flow li{position:relative;z-index:1;padding-top:36px}
+.flow li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ember)}
+.flow h3{margin-bottom:8px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.trio h3{font-size:1.3rem}
+.trio ul{padding-left:1.1em;margin-top:16px;display:grid;gap:10px;color:var(--soft)}
+.trio li::marker{color:var(--ember)}
 
-#domains{background:var(--bg2)}
-.dom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
-.dom-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;transition:all 0.25s}
-.dom-card:hover{border-color:var(--border2);transform:translateY(-3px)}
-.dom-ico{font-size:1.5rem;margin-bottom:0.7rem}
-.dom-name{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
-.dom-desc{font-size:0.8rem;color:var(--muted);line-height:1.65}
+.skills{background:var(--bg);border-block:1px solid var(--line)}
+.skills dl{margin-top:48px}
+.second{margin-top:110px}
+.certs{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px;color:var(--soft)}
+.certs b{display:block;font-size:1.15rem;line-height:1.35}
+.skills dl>div{display:grid;grid-template-columns:minmax(200px,1fr) 2fr;gap:24px;padding:26px 0;border-top:1px solid var(--line);transition:padding .3s}
+.skills dl>div:hover{padding-left:16px}
+dt{font:600 1.35rem var(--display);letter-spacing:-.01em}
+dd{color:var(--soft)}
 
-#certs{background:var(--bg)}
-.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.cert-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1rem;transition:all 0.2s}
-.cert-card:hover{border-color:var(--border2);transform:translateY(-2px)}
-.cert-ico{width:38px;height:38px;border-radius:9px;flex-shrink:0;background:rgba(123,104,238,0.12);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.cert-name{font-size:0.87rem;font-weight:500;color:var(--text);margin-bottom:0.2rem}
-.cert-by{font-size:0.75rem;color:var(--muted)}
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:28px}
+.contact h2{font-size:clamp(2.4rem,6.5vw,5.5rem);max-width:13ch}
+.contact .row{justify-content:center}
+footer{padding:24px var(--pad);color:var(--soft);font-size:.95rem;background:var(--bg)}
 
-#contact{background:var(--bg2);text-align:center}
-.contact-wrap{max-width:560px;margin:0 auto}
-.contact-glow{width:260px;height:260px;border-radius:50%;margin:0 auto 2.5rem;background:radial-gradient(circle,rgba(123,104,238,0.14) 0%,transparent 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0.6rem}
-.contact-email{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--accent2);text-decoration:none;border-bottom:1px solid rgba(165,148,249,0.3);padding-bottom:2px;transition:border-color 0.2s}
-.contact-email:hover{border-color:var(--accent2)}
-.contact-phone{font-size:0.88rem;color:var(--muted)}
-.socials{display:flex;gap:0.9rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
-.soc-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border2);color:var(--muted);padding:0.55rem 1.2rem;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:500;transition:all 0.2s}
-.soc-btn:hover{border-color:var(--accent);color:var(--accent2);transform:translateY(-1px)}
+.js .show{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
+.js .show.in{opacity:1;transform:none}
 
-footer{background:var(--bg);border-top:1px solid var(--border);text-align:center;padding:1.8rem 6%;font-size:0.8rem;color:var(--muted)}
-
-.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
-.reveal.visible{opacity:1;transform:none}
-
-@media(max-width:768px){
-  .nav-links{display:none}
-  .about-grid{grid-template-columns:1fr}
-  .about-card{position:static}
-  .hero{padding:7rem 5% 4rem}
-  section{padding:4rem 5%}
+@media(max-width:800px){
+  .card,.card:first-child,.card:nth-child(n+2){grid-column:1/-1;flex-direction:column}
+  .card canvas,.card:first-child canvas{width:100%;height:230px;min-height:0}
+  .skills dl>div{grid-template-columns:1fr;gap:6px}
+  .trio{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr;gap:28px;margin:44px 0 60px}
+  .flow::before{top:8px;bottom:60px;left:7px;width:2px;height:auto}
+  .flow::after{display:none}
+  .flow li{padding:0 0 0 36px}
+  .flow li::before{top:6px}
+  .hero{justify-content:flex-end;padding-bottom:56px}
+  h1{font-size:clamp(2.6rem,13vw,4.5rem)}
+  .hero{gap:20px}
+  .logo{font-size:1.1rem}
+  .hero{min-height:100svh}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts b{font-size:1.3rem}
+  header{flex-wrap:wrap;gap:2px 20px;padding-block:12px 6px}
+  nav{width:100%;justify-content:space-between;font-size:.95rem}
+}
+@media(hover:none),(max-width:800px),(prefers-reduced-motion:reduce){.hint{display:none}.work h2{margin-bottom:40px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .show{opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
+<canvas id="scene" aria-hidden="true"></canvas>
 
-<nav>
-  <a href="#" class="nav-logo">G<span>.</span>Singh</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <a href="Gaurav_Singh_SDET_Resume_Mar_2026.pdf" download class="nav-cta">↓ Resume</a>
-</nav>
+<header>
+  <a class="logo" href="#top">Gaurav Singh</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#ai">AI</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="home">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="hero-content">
-    <div class="hero-badge">~5 years of experience · Open to opportunities</div>
-    <h1>Gaurav Singh
-      <span class="role">QA Engineer</span>
-    </h1>
-    <p class="hero-sub">Manual &amp; Automation Testing · Web, SaaS, AI/ML &amp; IoT Platforms · Cypress · REST Assured · JMeter · Apache Kafka · Azure DevOps</p>
-    <div class="hero-actions">
-      <a href="#projects" class="btn-primary">View Projects →</a>
-      <a href="Gaurav_Singh_SDET_Resume_Mar_2026.pdf" download class="btn-outline">↓ Download Resume</a>
-    </div>
-    <div class="hero-stats">
-      <div>
-        <div class="stat-val">~5<span>yrs</span></div>
-        <div class="stat-lbl">Experience</div>
-      </div>
-      <div>
-        <div class="stat-val">900<span>+</span></div>
-        <div class="stat-lbl">Test Cases Executed</div>
-      </div>
-      <div>
-        <div class="stat-val">4</div>
-        <div class="stat-lbl">Major Projects</div>
-      </div>
-      <div>
-        <div class="stat-val">AI<span>/</span>IoT</div>
-        <div class="stat-lbl">Core Domain</div>
-      </div>
-    </div>
-  </div>
-</section>
+<main>
+  <section class="hero" id="top" data-shape="0">
+    <h1><span class="line"><span>Hi, I’m</span></span><span class="line"><span>Gaurav</span></span><span class="line"><span>Singh</span></span></h1>
+    <p>I’m a QA engineer specializing in manual, API and automation testing for SaaS, web, mobile, AI and IoT products. I help teams find critical issues before they reach users.</p>
+    <div class="row"><a class="btn main" href="#work">See my work</a><a class="btn" href="Gaurav_Singh_QA_Resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a></div>
+  </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-grid">
-    <div class="reveal">
-      <div class="about-card">
-        <div class="about-top">
-          <div class="avatar">GS<img src="assets/profile.jpg" alt="Gaurav Singh" width="90" height="90" onerror="this.remove()"></div>
-          <div class="a-name">Gaurav Singh</div>
-          <div class="a-role">QA Engineer</div>
-        </div>
-        <div class="about-body">
-          <div class="c-row"><span class="lbl">Email</span><a href="mailto:gauravsinghsms15@gmail.com">gauravsinghsms15<wbr>@gmail.com</a></div>
-          <div class="c-row"><span class="lbl">Phone</span><span>+91 88968 81234</span></div>
-          <div class="c-row"><span class="lbl">LinkedIn</span><a href="https://www.linkedin.com/in/gaurav-singh-up" target="_blank">gaurav-singh-up</a></div>
-          <div class="c-row"><span class="lbl">Based</span><span>Noida, India</span></div>
-        </div>
-      </div>
-    </div>
-    <div class="about-right reveal">
-      <div class="s-tag">About Me</div>
-      <h2 class="s-title">Quality, by design.</h2>
-      <p>I'm a <strong>Quality Assurance Engineer</strong> with around 5 years of experience in manual and automation testing for <strong>Web, SaaS, AI/ML, and IoT platforms</strong>.</p>
-      <p>My work spans UI automation with <strong>Cypress</strong>, API automation using <strong>REST Assured and Postman</strong>, backend validation, and performance testing with <strong>JMeter and Locust</strong>. I have hands-on exposure to <strong>Python scripting</strong>, LLM-based validation workflows, and API load testing — including high-volume image upload scenarios for Computer Vision APIs.</p>
-      <p>I'm proficient in <strong>Grafana</strong> for production monitoring, have experience with <strong>SAP BTP integration</strong> and API-based Master Data sync testing, and actively participate in <strong>Agile/Scrum</strong> delivery. My track record includes executing <strong>900+ test cases</strong>, improving regression coverage, and reducing production defect escape rates.</p>
-      <div style="margin-top:2rem">
-        <div class="s-tag">Education</div>
-        <div style="margin-top:0.7rem">
-          <div class="edu-item"><div class="edu-deg">Master of Computer Applications (MCA)</div><div class="edu-inst">Accurate Institute of Management & Technology (AKTU)</div><div class="edu-yr">2020</div></div>
-          <div class="edu-item"><div class="edu-deg">Bachelor of Computer Applications (BCA)</div><div class="edu-inst">School of Management Sciences (MGKVP)</div><div class="edu-yr">2018</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="facts" aria-label="Highlights">
+    <p><b>Over 5 years</b>of QA experience</p>
+    <p><b>20% less</b>regression effort through Cypress automation</p>
+    <p><b>900+</b>test cases executed</p>
+    <p><b>Noida, India</b>open to new opportunities</p>
+  </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="s-tag">Technical Skills</div>
-  <h2 class="s-title">My Toolkit</h2>
-  <p class="s-sub">Tools and technologies I use to plan, build, and execute quality engineering workflows.</p>
-  <div class="sk-grid">
-    <div class="sk-card c1 reveal">
-      <div class="sk-head">UI Automation</div>
-      <div class="tags"><span class="tag">Cypress</span><span class="tag">Selenium</span></div>
+  <section class="about" id="about" data-shape="1">
+    <div class="show">
+      <img class="me" src="https://gaurav-singh2.github.io/gaurav-singh-portfolio/assets/profile.jpg" alt="Gaurav Singh" width="132" height="132" onerror="this.remove()">
+      <h2>Quality, by design</h2>
+      <p>I work across the full QA lifecycle, from requirement analysis and test planning to production audits. My core strengths are exploratory, regression, API and performance testing.</p>
+      <p>When a defect appears, I investigate the root cause using browser DevTools, SQL and API responses. I then document it clearly so that developers can reproduce and fix it.</p>
+      <p>I collaborate with product owners, developers and designers to review requirements and improve usability. I am keen to apply this experience to fintech and payments products.</p>
+      <dl class="edu">
+        <div><dt>Master of Computer Applications, 2018 to 2020</dt><dd>Accurate Institute of Management &amp; Technology (AKTU)</dd></div>
+        <div><dt>Bachelor of Computer Applications, 2015 to 2018</dt><dd>School of Management Sciences (MGKVP)</dd></div>
+      </dl>
     </div>
-    <div class="sk-card c2 reveal">
-      <div class="sk-head">API Testing</div>
-      <div class="tags"><span class="tag">REST Assured</span><span class="tag">Postman</span><span class="tag">Schema Validation</span><span class="tag">Auth Testing</span><span class="tag">Integration Testing</span></div>
-    </div>
-    <div class="sk-card c3 reveal">
-      <div class="sk-head">Performance Testing</div>
-      <div class="tags"><span class="tag">JMeter</span><span class="tag">Locust</span><span class="tag">Bulk Image Load Testing</span></div>
-    </div>
-    <div class="sk-card c4 reveal">
-      <div class="sk-head">Manual Testing</div>
-      <div class="tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Integration</span><span class="tag">Exploratory</span><span class="tag">UAT</span><span class="tag">Mobile App Testing</span></div>
-    </div>
-    <div class="sk-card c5 reveal">
-      <div class="sk-head">Backend & Data</div>
-      <div class="tags"><span class="tag">SQL</span><span class="tag">Backend Validation</span><span class="tag">Apache Kafka</span><span class="tag">Event-driven Log Validation</span><span class="tag">Python Scripting</span><span class="tag">LLM Validation</span></div>
-    </div>
-    <div class="sk-card c6 reveal">
-      <div class="sk-head">DevOps & Monitoring</div>
-      <div class="tags"><span class="tag">Azure DevOps</span><span class="tag">Jenkins</span><span class="tag">CI/CD</span><span class="tag">Git</span><span class="tag">Grafana</span><span class="tag">Cloud Testing</span><span class="tag">Agile / Scrum</span></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="s-tag">Work Experience</div>
-  <h2 class="s-title">Where I've Worked</h2>
-  <p class="s-sub">My professional journey in QA engineering.</p>
-  <div class="exp-box reveal">
-    <div class="exp-role">Quality Assurance Engineer</div>
-    <div class="exp-co">Spraxa Solutions Pvt. Ltd.</div>
-    <div class="exp-meta">Noida, India · Mar 2021 – Present</div>
-    <div class="exp-badge">Currently Here</div>
-    <ul class="pts">
-      <li>Led manual and automation QA initiatives for AI and IoT-based SaaS platforms, ensuring functional stability and system performance.</li>
-      <li>Designed and executed functional, regression, integration, and exploratory test cases across web and cloud applications.</li>
-      <li>Developed and maintained a UI automation framework using Cypress for business workflows and Playbook.</li>
-      <li>Built API automation suites using REST Assured covering request/response validation, authentication, schema validation, and integration scenarios.</li>
-      <li>Performed API performance testing using JMeter to evaluate system behavior during bulk image uploads (500+ images scenario).</li>
-      <li>Benchmarked Computer Vision API performance under high-volume workloads and supported optimization with development teams.</li>
-      <li>Integrated automated test suites with Jenkins and Azure DevOps CI/CD pipelines.</li>
-      <li>Performed database validation using SQL queries to verify backend data integrity.</li>
-      <li>Tested SAP BTP integrations, particularly around API-based Master Data and Order Summary sync between systems.</li>
+  <section class="exp" id="experience" data-shape="1">
+    <div class="show">
+      <h2>Experience</h2>
+      <h3>Quality Assurance Engineer</h3>
+      <p class="meta">Over 5 years in SaaS, IoT, AI, healthcare and logistics</p>
+      <ul>
+        <li><b>Automation:</b> Contributed to Cypress automation that reduced regression effort by 20%.</li>
+        <li><b>Performance:</b> Ran JMeter load tests on bulk image APIs, helping to resolve production bottlenecks.</li>
+        <li><b>Production quality:</b> Performed exploratory, smoke, regression and user acceptance testing on new features and critical user journeys across web and mobile.</li>
+        <li><b>API testing:</b> Built and maintained Postman suites covering REST endpoints, authentication, schemas and multi-service integrations, including SAP BTP.</li>
+        <li><b>Root cause analysis:</b> Compared UI results with API responses and SQL records, and inspected network requests in DevTools.</li>
+        <li><b>Reporting:</b> Logged reproducible defects in Jira and prepared status reports, defect metrics and release summaries for stakeholders.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" id="work" data-shape="2">
+    <h2 class="show">Selected work</h2>
+    <p class="show hint">Move your pointer over a project to turn it.</p>
+    <div class="cards">
+      <article class="card"><canvas data-solid="cooler" aria-hidden="true"></canvas><div><small>IoT, SaaS and AI</small><h3>CoolR IoT monitoring platform</h3><p>Led manual and exploratory testing of live dashboards that monitor connected coolers, validating telemetry, KPIs and device configuration against backend data.</p><p>Built Cypress tests for ordering workflows and load-tested bulk image APIs. Also tested two mobile apps: one for configuring devices over Bluetooth and Wi-Fi, and StoreBuddy, which uses image recognition.</p><p class="tools">Postman, Cypress, JMeter, SQL, DevTools, Android and iOS</p></div></article>
+      <article class="card"><canvas data-solid="scan" aria-hidden="true"></canvas><div><small>Healthcare</small><h3>Helion Viewer Suite, Baxter Hillrom</h3><p>Performed functional, UI and integration testing of medical media workflows on Windows, macOS and Linux. Validated usability, accessibility and responsiveness.</p><p class="tools">Cross-platform, accessibility, Android and iOS</p></div></article>
+      <article class="card"><canvas data-solid="truck" aria-hidden="true"></canvas><div><small>Logistics</small><h3>TLS Mobile logistics platform</h3><p>Validated business rules and logic by comparing UI results with API responses and database records. Investigated false positives, false negatives and calculation errors.</p><p class="tools">Rule validation, API comparison, SQL</p></div></article>
+      <article class="card"><canvas data-solid="camera" aria-hidden="true"></canvas><div><small>AI video analytics</small><h3>RealWave video surveillance</h3><p>Performed user acceptance, exploratory and integration testing of live video analytics and point-of-sale data. Audited data consistency using SQL and DevTools, and validated API responses.</p><p class="tools">UAT, SQL, Postman, Selenium</p></div></article>
+    </div>
+  </section>
+
+  <section class="ai" id="ai" data-shape="2">
+    <h2 class="show">QA with AI</h2>
+    <p class="show lead">AI speeds up the routine parts of testing. Deciding what matters, and whether a result is correct, remains the tester’s responsibility.</p>
+    <ol class="flow show">
+      <li><h3>Understand</h3><p>Ask AI to review a requirement for gaps, risks and edge cases.</p></li>
+      <li><h3>Draft</h3><p>Generate first versions of test cases, test data, API checks and automation scripts.</p></li>
+      <li><h3>Review</h3><p>Verify every output against the product. Correct mistakes and add what AI missed.</p></li>
+      <li><h3>Run and learn</h3><p>Use AI to summarize logs and failures, then confirm the root cause with evidence.</p></li>
+    </ol>
+    <div class="trio show">
+      <div><h3>What QA can build with AI</h3><ul><li>Tools that turn requirements into draft test cases</li><li>Assistants that turn logs and screenshots into clear bug reports</li><li>Scripts that create test data or compare API and database results</li></ul></div>
+      <div><h3>How to test AI products</h3><ul><li>Compare results with examples that have known answers</li><li>Repeat the same input to check consistency</li><li>Try unclear, unusual and misleading inputs</li><li>Keep private data out of prompts</li></ul></div>
+      <div><h3>My experience with AI</h3><ul><li>Tested image recognition and AI video analytics products</li><li>Worked on an AI chatbot for a business product</li><li>Worked with the Model Context Protocol (MCP), which connects AI assistants to tools and data</li><li>Certified in Generative AI Testing &amp; Prompt Engineering</li><li>Built this portfolio with the help of AI</li></ul></div>
+    </div>
+  </section>
+
+  <section class="skills" id="skills" data-shape="2">
+    <h2 class="show">Skills</h2>
+    <dl class="show">
+      <div><dt>Manual testing</dt><dd>Exploratory, regression, smoke, sanity, functional, integration, UAT, production testing</dd></div>
+      <div><dt>API testing</dt><dd>Postman, REST, auth flows, schema validation, integration suites, SAP BTP</dd></div>
+      <div><dt>Automation and load</dt><dd>Cypress, Selenium, JMeter</dd></div>
+      <div><dt>Debugging and data</dt><dd>Browser DevTools, SQL, root cause analysis, UI and database comparison</dd></div>
+      <div><dt>Usability</dt><dd>UI and UX validation, user journey testing, friction-point analysis</dd></div>
+      <div><dt>Process</dt><dd>Jira, Azure DevOps, Redmine, Agile and Scrum, requirement analysis, RTM</dd></div>
+      <div><dt>Also used</dt><dd>REST Assured, Locust, Apache Kafka logs, Python scripting, MCP, Jenkins, Git, Grafana</dd></div>
+    </dl>
+    <h2 class="show second">Certifications</h2>
+    <ul class="certs show">
+      <li><b>Generative AI Testing &amp; Prompt Engineering</b></li>
+      <li><b>API Testing</b></li>
+      <li><b>Scrum &amp; Agile QA Practices</b></li>
+      <li><b>AWS: DevOps</b></li>
+      <li><b>AWS: Machine Learning (Comprehend) and S3 Security</b></li>
+      <li><b>Cybersecurity Fundamentals</b></li>
     </ul>
-  </div>
-</section>
+  </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="s-tag">Key Projects</div>
-  <h2 class="s-title">What I've Worked On</h2>
-  <p class="s-sub">Real engagements across IoT, healthcare imaging, logistics, and video surveillance.</p>
-  <div class="proj-grid">
-
-    <div class="proj-card reveal">
-      <div class="proj-stripe" style="background:linear-gradient(90deg,var(--accent),var(--teal))"></div>
-      <div class="proj-body">
-        <div class="proj-co">Spraxa Solutions</div>
-        <div class="proj-name">CoolR – IoT Monitoring Platform</div>
-        <div class="proj-period">Oct 2022 – Present</div>
-        <ul class="pts">
-          <li>Executed manual and automated testing for real-time IoT dashboards and AI-based telemetry systems.</li>
-          <li>Implemented Cypress-based UI automation for user workflows and ordering modules.</li>
-          <li>Developed REST API automation and performed integration validation across microservices.</li>
-          <li>Conducted JMeter-based load testing to assess API stability during bulk image processing.</li>
-          <li>Performed event-driven validation — analyzed Kafka-triggered backend logs to ensure correct event sequencing, payload structure, and telemetry consistency.</li>
-        </ul>
-        <div class="pill-row"><span class="pill pl">Cypress</span><span class="pill pt">REST Assured</span><span class="pill pa">JMeter</span><span class="pill pb">Kafka</span><span class="pill pr">IoT / AI</span></div>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-stripe" style="background:linear-gradient(90deg,var(--blue),#4fd16b)"></div>
-      <div class="proj-body">
-        <div class="proj-co">Baxter – Hillrom</div>
-        <div class="proj-name">Helion Viewer Suite</div>
-        <div class="proj-period">Apr 2022 – Sep 2022</div>
-        <ul class="pts">
-          <li>Performed manual functional, UI, and integration testing across Windows, macOS, and Linux environments.</li>
-          <li>Validated healthcare imaging workflows ensuring compliance and high availability on Web and Mobile.</li>
-        </ul>
-        <div class="pill-row"><span class="pill pb">Manual Testing</span><span class="pill pt">Cross-platform</span><span class="pill pl">Healthcare Imaging</span><span class="pill pa">Mobile QA</span></div>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-stripe" style="background:linear-gradient(90deg,var(--amber),var(--red))"></div>
-      <div class="proj-body">
-        <div class="proj-co">TLS Mobile</div>
-        <div class="proj-name">Logistics Platform</div>
-        <div class="proj-period">Apr 2022 – May 2022</div>
-        <ul class="pts">
-          <li>Performed logic and rule validation to verify correctness of system-generated outputs against defined requirements.</li>
-          <li>Compared UI results with backend API responses and database records to identify mismatches.</li>
-          <li>Investigated false positives, false negatives, and calculation discrepancies in rule-driven workflows.</li>
-          <li>Prepared internal validation notes and evidence documents to support defect resolution.</li>
-        </ul>
-        <div class="pill-row"><span class="pill pa">Rule Validation</span><span class="pill pb">API Comparison</span><span class="pill pt">SQL</span><span class="pill pr">Logistics</span></div>
-      </div>
-    </div>
-
-    <div class="proj-card reveal">
-      <div class="proj-stripe" style="background:linear-gradient(90deg,var(--teal),var(--blue))"></div>
-      <div class="proj-body">
-        <div class="proj-co">Spraxa Solutions</div>
-        <div class="proj-name">RealWave – Intelligent Video Surveillance</div>
-        <div class="proj-period">Mar 2021 – Mar 2022</div>
-        <ul class="pts">
-          <li>Executed UAT, functional, and integration testing ensuring seamless data flow between video analytics and POS systems.</li>
-          <li>Developed backend automation workflows using Selenium to validate server-side processes.</li>
-          <li>Performed API validation and database verification using SQL queries.</li>
-          <li>Collaborated with developers to troubleshoot AI detection and live streaming issues.</li>
-        </ul>
-        <div class="pill-row"><span class="pill pt">UAT</span><span class="pill pl">Selenium</span><span class="pill pb">API Validation</span><span class="pill pa">SQL</span><span class="pill pr">AI / Video Analytics</span></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- DOMAINS -->
-<section id="domains">
-  <div class="s-tag">Domain Experience</div>
-  <h2 class="s-title">Industries I've Tested In</h2>
-  <p class="s-sub">Real-world experience across diverse verticals from my project history.</p>
-  <div class="dom-grid">
-    <div class="dom-card reveal"><div class="dom-ico">🌡️</div><div class="dom-name">IoT & Telemetry</div><div class="dom-desc">Real-time IoT dashboards, AI-based telemetry, Kafka event validation, and device command sequencing on the CoolR platform.</div></div>
-    <div class="dom-card reveal"><div class="dom-ico">🤖</div><div class="dom-name">AI / Computer Vision</div><div class="dom-desc">Performance benchmarking of Computer Vision APIs under bulk image upload loads. LLM-based validation workflows and AI detection testing.</div></div>
-    <div class="dom-card reveal"><div class="dom-ico">🏥</div><div class="dom-name">Healthcare Imaging</div><div class="dom-desc">Validated Baxter Hillrom's Helion Viewer Suite ensuring compliance and correct imaging workflows across Web and Mobile.</div></div>
-    <div class="dom-card reveal"><div class="dom-ico">📦</div><div class="dom-name">Logistics</div><div class="dom-desc">Logic and rule-driven validation for a logistics platform, investigating discrepancies between UI, API, and database outputs.</div></div>
-    <div class="dom-card reveal"><div class="dom-ico">📹</div><div class="dom-name">Video Surveillance</div><div class="dom-desc">Integration testing between video analytics and POS systems, live streaming validation, and AI detection QA on RealWave.</div></div>
-    <div class="dom-card reveal"><div class="dom-ico">☁️</div><div class="dom-name">SaaS & Cloud</div><div class="dom-desc">SAP BTP integration testing, CI/CD pipeline integration, and cloud-based regression coverage across SaaS platforms.</div></div>
-  </div>
-</section>
-
-<!-- CERTS -->
-<section id="certs">
-  <div class="s-tag">Certifications</div>
-  <h2 class="s-title">Credentials</h2>
-  <p class="s-sub">Certifications from my resume, spanning cloud, security, AI, and agile practices.</p>
-  <div class="cert-grid">
-    <div class="cert-card reveal"><div class="cert-ico">☁️</div><div><div class="cert-name">AWS: DevOps</div><div class="cert-by">Amazon Web Services</div></div></div>
-    <div class="cert-card reveal"><div class="cert-ico">🧠</div><div><div class="cert-name">AWS: Machine Learning (Comprehend)</div><div class="cert-by">Amazon Web Services</div></div></div>
-    <div class="cert-card reveal"><div class="cert-ico">🔒</div><div><div class="cert-name">AWS: S3 Security</div><div class="cert-by">Amazon Web Services</div></div></div>
-    <div class="cert-card reveal"><div class="cert-ico">🛡️</div><div><div class="cert-name">Cyber Security</div><div class="cert-by">NIELIT CCC</div></div></div>
-    <div class="cert-card reveal"><div class="cert-ico">🤖</div><div><div class="cert-name">Generative AI Testing & Prompt Engineering</div><div class="cert-by">Professional Certification</div></div></div>
-    <div class="cert-card reveal"><div class="cert-ico">🔄</div><div><div class="cert-name">Scrum & Agile QA Practices</div><div class="cert-by">Professional Certification</div></div></div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact">
-  <div class="contact-wrap">
-    <div class="s-tag">Get in Touch</div>
-    <h2 class="s-title">Let's Connect</h2>
-    <p class="s-sub" style="margin:0 auto 2rem">Open to new opportunities, collaborations, or just a conversation about quality engineering.</p>
-    <div class="contact-glow">
-      <div style="font-size:2rem">📬</div>
-      <a href="mailto:gauravsinghsms15@gmail.com" class="contact-email">gauravsinghsms15@gmail.com</a>
-      <div class="contact-phone">+91 88968 81234</div>
-    </div>
-    <a href="Gaurav_Singh_SDET_Resume_Mar_2026.pdf" download class="btn-primary" style="margin:0 auto 2rem;display:inline-flex">↓ Download Resume</a>
-    <div class="socials">
-      <a href="https://www.linkedin.com/in/gaurav-singh-up" class="soc-btn" target="_blank">🔗 LinkedIn</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 Gaurav Singh · QA Engineer · Noida, India</p>
-</footer>
+  <section class="contact" id="contact" data-shape="3">
+    <h2 class="show">Let’s work together</h2>
+    <p class="show">I am open to new QA opportunities. Please get in touch by email, phone or LinkedIn.</p>
+    <div class="row show"><a class="btn main" href="mailto:gauravsinghsms15@gmail.com">gauravsinghsms15@gmail.com</a><a class="btn" href="tel:+918896881234">+91 88968 81234</a><a class="btn" href="https://www.linkedin.com/in/gaurav-singh-up" target="_blank" rel="noopener">LinkedIn</a><a class="btn" href="Gaurav_Singh_QA_Resume.pdf" target="_blank" rel="noopener">Resume</a></div>
+  </section>
+</main>
+<footer>© 2026 Gaurav Singh, QA engineer, Noida, India</footer>
 
 <script>
-const obs = new IntersectionObserver(entries => {
-  entries.forEach((e,i) => {
-    if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 70);
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAU = Math.PI * 2;
+
+/* Sections fade in as they arrive */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll('.show').forEach(el => io.observe(el));
+
+/* Background: one particle cloud that morphs between four shapes on scroll */
+(() => {
+  const cv = document.getElementById('scene');
+  const gl = cv.getContext('webgl', {alpha: true, antialias: false});
+  if (!gl) return;
+  const N = innerWidth < 800 ? 9000 : 20000;
+  const S = [0, 1, 2, 3].map(() => new Float32Array(N * 3)), seed = new Float32Array(N);
+  const knot = t => { const r = .62 + .25 * Math.cos(3 * t); return [r * Math.cos(2 * t), r * Math.sin(2 * t), .32 * Math.sin(3 * t)]; };
+  for (let i = 0; i < N; i++) {
+    const r = Math.random, j = i * 3;
+    seed[i] = r();
+    // 0: knotted tube
+    const t = r() * TAU, c = knot(t), d = knot(t + .01), a = r() * TAU;
+    let T = [d[0]-c[0], d[1]-c[1], d[2]-c[2]]; const l = Math.hypot(...T); T = T.map(v => v / l);
+    let U = [T[1], -T[0], 0]; const ul = Math.hypot(...U) || 1; U = U.map(v => v / ul);
+    const V = [T[1]*U[2]-T[2]*U[1], T[2]*U[0]-T[0]*U[2], T[0]*U[1]-T[1]*U[0]];
+    for (let k = 0; k < 3; k++) S[0][j+k] = c[k] + .13 * (Math.cos(a) * U[k] + Math.sin(a) * V[k]);
+    // 1: globe made of latitude rings with a solid core
+    const ring = Math.floor(r() * 26), ph = Math.PI * (ring + .5) / 26, th = r() * TAU, R = i % 5 ? .86 : .36;
+    S[1].set([R*Math.sin(ph)*Math.cos(th), R*Math.cos(ph), R*Math.sin(ph)*Math.sin(th)], j);
+    // 2: landscape, waves are added in the shader
+    S[2].set([(r()-.5)*5, -.75, (r()-.5)*3.4], j);
+    // 3: spiral galaxy
+    const g = Math.pow(r(), .6) * 1.7, arm = Math.floor(r()*3)/3*TAU, sp = arm + g*3.2 + (r()-.5)*.7;
+    S[3].set([g*Math.cos(sp), (r()-.5)*.16*(1.8-g), g*Math.sin(sp)], j);
+  }
+  const vs = `
+  attribute vec3 a0,a1,a2,a3; attribute float s;
+  uniform vec4 w; uniform float t,asp,dpr,yaw,pitch,ox,oy,zoom; varying vec3 c; varying float al;
+  void main(){
+    vec3 q=a2; q.y+=.13*sin(q.x*3.+t*.9)+.1*sin(q.z*4.-t*.7+q.x);
+    vec3 p=a0*w.x+a1*w.y+q*w.z+a3*w.w;
+    float m=1.-max(max(w.x,w.y),max(w.z,w.w));
+    p+=m*.9*vec3(sin(s*91.+t),cos(s*57.+t*.8),sin(s*133.));
+    p+=.012*vec3(sin(t+s*40.),cos(t*1.2+s*60.),0.);
+    float cy=cos(yaw),sy=sin(yaw); p.xz=mat2(cy,-sy,sy,cy)*p.xz;
+    float cp=cos(pitch),sp=sin(pitch); p.yz=mat2(cp,sp,-sp,cp)*p.yz;
+    float z=3.2-p.z;
+    gl_Position=vec4((p.x*zoom*1.9/z+ox)/asp*1.,p.y*zoom*1.9/z+oy,0.,1.);
+    if(z<.3) gl_Position=vec4(9.,9.,0.,1.);
+    gl_PointSize=dpr*(1.+s*1.7)*4.6/z;
+    float k=smoothstep(-.9,.9,p.x+p.y*.6);
+    c=mix(vec3(.46,.36,1.),vec3(1.,.45,.26),k); c=mix(c,vec3(1.,.9,.8),step(.95,s));
+    al=clamp(1.25-z*.24,.12,1.);
+  }`;
+  const fs = `precision mediump float; varying vec3 c; varying float al; uniform float fade;
+  void main(){float d=length(gl_PointCoord-.5); gl_FragColor=vec4(c,smoothstep(.5,.1,d)*al*fade);}`;
+  const pr = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(sh)); return; }
+    gl.attachShader(pr, sh);
+  }
+  gl.linkProgram(pr); gl.useProgram(pr);
+  const attr = (name, data, size) => {
+    const loc = gl.getAttribLocation(pr, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+  };
+  S.forEach((d, i) => attr('a' + i, d, 3)); attr('s', seed, 1);
+  const u = {}; ['w','t','asp','dpr','yaw','pitch','ox','oy','zoom','fade'].forEach(n => u[n] = gl.getUniformLocation(pr, n));
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+
+  let asp = 1, dpr = 1, stops = [];
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; asp = innerWidth / innerHeight;
+    gl.viewport(0, 0, cv.width, cv.height);
+    stops = [...document.querySelectorAll('[data-shape]')].map(el => ({s: +el.dataset.shape, a: el.offsetTop, b: el.offsetTop + el.offsetHeight}));
+  };
+  size(); addEventListener('resize', size); addEventListener('load', size);
+  let mx = 0, my = 0, px = 0, py = 0;
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+  const target = () => { // which shape the middle of the screen is on, blending near section edges
+    const w = [0,0,0,0], y = scrollY + innerHeight / 2, B = innerHeight * .3;
+    let i = stops.findIndex(s => y < s.b); if (i < 0) i = stops.length - 1;
+    const cur = stops[i], next = stops[i+1], prev = stops[i-1];
+    let k = 0, o = cur;
+    if (next && cur.b - y < B) { o = next; k = .5 * (1 - (cur.b - y) / B); }
+    else if (prev && y - cur.a < B) { o = prev; k = .5 * (1 - (y - cur.a) / B); }
+    w[cur.s] += 1 - k; w[o.s] += k; return w;
+  };
+  let w = target(), then = 0;
+  //            knot  globe  land  galaxy
+  const wide = {ox:[.82,.85,0,0], oy:[0,0,-.15,0], zoom:[1.35,1.25,1.2,1.35], pitch:[.25,.3,.3,.75], fade:[1,1,.8,.75], spin:[1,1,0,1]};
+  const tall = {ox:[0,0,0,0], oy:[.565,.1,-.15,0], zoom:[.39,.75,1.1,.95], pitch:wide.pitch, fade:[1,.3,.6,.55], spin:wide.spin};
+  const mid = {...wide, fade:[.7,.3,.8,.6]}; // tablets: dimmer where particles sit behind text
+  const frame = ms => {
+    const t = still ? 8 : ms / 1000, L = innerWidth < 800 ? tall : innerWidth < 1150 ? mid : wide, g = target();
+    const ease = still ? 1 : 1 - Math.exp(-4.5 * Math.min((ms - then) / 1000, .5)); then = ms;
+    w = w.map((v, i) => v + (g[i] - v) * ease);
+    const mixv = k => w.reduce((a, v, i) => a + v * L[k][i], 0);
+    px += (mx - px) * .05; py += (my - py) * .05;
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform4f(u.w, ...w); gl.uniform1f(u.t, t); gl.uniform1f(u.asp, asp); gl.uniform1f(u.dpr, dpr);
+    gl.uniform1f(u.yaw, Math.sin(t * .12) * 2.6 * mixv('spin') + px * .9); gl.uniform1f(u.pitch, mixv('pitch') + py * .6);
+    gl.uniform1f(u.ox, mixv('ox')); gl.uniform1f(u.oy, mixv('oy') + (L === tall ? w[0] * scrollY / innerHeight * 2 : 0)); // on phones the knot scrolls with the intro
+    gl.uniform1f(u.zoom, mixv('zoom')); gl.uniform1f(u.fade, mixv('fade'));
+    gl.drawArrays(gl.POINTS, 0, N);
+    if (!still) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  if (still) { const r = () => requestAnimationFrame(frame); addEventListener('scroll', r, {passive: true}); addEventListener('resize', r); }
+})();
+
+/* Project cards: a wireframe solid each, plus pointer tilt */
+(() => {
+  // Each model is a list of points and a list of edges. y points down, like the canvas.
+  const model = build => { const V = [], E = [];
+    const box = (x, y, z, w, h, d) => { const n = V.length;
+      for (const a of [-1,1]) for (const b of [-1,1]) for (const c of [-1,1]) V.push([x+a*w/2, y+b*h/2, z+c*d/2]);
+      [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b]) => E.push([n+a, n+b])); };
+    const ring = (at, n) => { const s = V.length; for (let i = 0; i < n; i++) { V.push(at(i / n * TAU)); E.push([s+i, s+(i+1)%n]); } };
+    const line = (...pts) => pts.forEach((p, i) => { V.push(p); if (i) E.push([V.length-2, V.length-1]); });
+    build({box, ring, line}); return [V, E]; };
+  const solids = {
+    cooler: () => model(({box, ring, line}) => { // glass-door cooler with bottles on three shelves
+      box(0, 0, 0, 1.05, 1.9, .75); box(0, -.82, 0, 1.05, .26, .75);
+      for (const y of [-.12, .4, .9]) { line([-.5,y,-.35], [.5,y,-.35], [.5,y,.35], [-.5,y,.35], [-.5,y,-.35]);
+        for (const x of [-.33, 0, .33]) { for (const [h, r] of [[0,.09],[.22,.09],[.34,.035]]) ring(t => [x + r*Math.cos(t), y-h, .12 + r*Math.sin(t)], 8);
+          for (const c of [-1,1]) line([x+c*.09,y,.12], [x+c*.09,y-.22,.12], [x+c*.035,y-.34,.12]); } }
+      line([.44,-.2,.4], [.44,.35,.4]); }),
+    scan: () => model(({box, ring, line}) => { // CT scanner: ring gantry with the patient table through it
+      const c = -.18;
+      for (const [r, z] of [[.8,-.22],[.8,.22],[.44,-.22],[.44,.22],[.6,.22],[.6,-.22]]) ring(t => [r*Math.cos(t), c + r*Math.sin(t), z], 32);
+      for (let i = 0; i < 16; i++) { const a = i/16*TAU, x = Math.cos(a), y = Math.sin(a);
+        line([.8*x,c+.8*y,-.22], [.8*x,c+.8*y,.22]); line([.44*x,c+.44*y,-.22], [.44*x,c+.44*y,.22]); line([.44*x,c+.44*y,.22], [.6*x,c+.6*y,.22]); }
+      box(0, .08, .35, .42, .06, 1.5); box(0, .42, .82, .3, .62, .4); box(0, .7, 0, 1.1, .1, .5); }),
+    truck: () => model(({box, ring, line}) => { // box truck on a road
+      box(-.28, -.18, 0, 1.3, .85, .7); box(.68, .02, 0, .46, .55, .66);
+      line([.91,-.2,-.28], [.91,-.2,.28], [.91,.04,.28], [.91,.04,-.28], [.91,-.2,-.28]);
+      for (const x of [-.65, -.3, .68]) for (const z of [-.36, .36]) for (const r of [.17, .07]) ring(t => [x + r*Math.cos(t), .4 + r*Math.sin(t), z], 14);
+      for (const z of [-.62, .62]) line([-1.15,.58,z], [1.15,.58,z]);
+      for (const x of [-1, -.5, 0, .5]) line([x,.58,0], [x+.25,.58,0]); }),
+    camera: () => model(({box, ring, line}) => { // security camera and the area it watches
+      box(-.62, -.55, 0, .62, .3, .32); line([-.8,-.7,0], [-.8,-.95,0]); ring(t => [-.8 + .16*Math.cos(t), -.95, .16*Math.sin(t)], 14);
+      for (const [x, r] of [[-.31,.12],[-.24,.14],[-.24,.07]]) ring(t => [x, -.55 + r*Math.cos(t), r*Math.sin(t)], 16);
+      const o = [-.24,-.55,0], f = [[.1,.58,-.6],[1.05,.58,-.6],[1.05,.58,.6],[.1,.58,.6]];
+      f.forEach(p => line(o, p)); line(...f, f[0]);
+      for (const k of [.33,.66]) { line([.1+.95*k,.58,-.6], [.1+.95*k,.58,.6]); line([.1,.58,-.6+1.2*k], [1.05,.58,-.6+1.2*k]); }
+      box(.45, .39, -.15, .18, .38, .18); box(.8, .43, .25, .16, .3, .16); })
+  };
+  document.querySelectorAll('.card').forEach((card, n) => {
+    const cv = card.querySelector('canvas'), x = cv.getContext('2d'), [V, E] = solids[cv.dataset.solid]();
+    let on = false, boost = 0, hover = false, ang = n * 1.3 + .5, last = 0;
+    const draw = ms => {
+      const dt = Math.min((ms - last) / 1000, .05); last = ms;
+      boost += ((hover ? 1 : 0) - boost) * .08; ang += dt * (.3 + boost * 1.3);
+      const d = Math.min(devicePixelRatio || 1, 2), W = cv.clientWidth, H = cv.clientHeight;
+      if (cv.width !== Math.round(W*d) || cv.height !== Math.round(H*d)) { cv.width = Math.round(W*d); cv.height = Math.round(H*d); }
+      x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H);
+      const ca = Math.cos(ang), sa = Math.sin(ang), cb = Math.cos(.3), sb = Math.sin(.3), R = Math.min(H, W * .85, 480) * (1.08 + boost * .08);
+      const P = V.map(([a,b,c]) => { const X = a*ca + c*sa, Z = c*ca - a*sa, Y = b*cb + Z*sb, z = Z*cb - b*sb, k = R / (3.1 - z); return [W/2 + X*k, H/2 + Y*k, z]; });
+      for (const [a,b] of E) { const z = (P[a][2] + P[b][2]) / 2, k = Math.max(0, Math.min(1, (z + 1) / 2));
+        x.strokeStyle = `rgba(${Math.round(125+130*k)},${Math.round(100+35*k)},${Math.round(235-145*k)},${.2+.8*k})`; x.lineWidth = .8 + k * 1.1;
+        x.beginPath(); x.moveTo(P[a][0],P[a][1]); x.lineTo(P[b][0],P[b][1]); x.stroke(); }
+      if (on && !still) requestAnimationFrame(draw);
+    };
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(draw); }).observe(cv);
+    if (still) return;
+    card.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; hover = true; const r = card.getBoundingClientRect(), m = n ? 12 : 6;
+      card.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * m + 'deg'); card.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * m + 'deg'); });
+    card.addEventListener('pointerleave', () => { hover = false; card.style.removeProperty('--rx'); card.style.removeProperty('--ry'); });
   });
-}, {threshold: 0.08});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+})();
 </script>
 </body>
 </html>
